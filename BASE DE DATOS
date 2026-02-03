@@ -1,0 +1,70 @@
+-- ============================================
+-- BASE DE DATOS: sistema_alumnos
+-- MOTOR: MySQL / MariaDB
+-- ============================================
+
+DROP DATABASE IF EXISTS sistema_alumnos;
+CREATE DATABASE sistema_alumnos
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE sistema_alumnos;
+
+-- ============================================
+-- TABLA USUARIOS (LOGIN)
+-- ============================================
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) NOT NULL UNIQUE,
+    clave VARCHAR(100) NOT NULL
+);
+
+-- Usuario de prueba
+INSERT INTO usuarios (usuario, clave)
+VALUES ('admin', '1234');
+
+-- ============================================
+-- TABLA ALUMNOS
+-- ============================================
+CREATE TABLE alumnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cedula VARCHAR(20) NOT NULL,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    correo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    fechaNacimiento DATE NOT NULL
+);
+
+-- ============================================
+-- DATOS DE PRUEBA (OPCIONAL)
+-- ============================================
+INSERT INTO alumnos
+(cedula, nombre, apellido, correo, telefono, fechaNacimiento)
+VALUES
+('0101010101','Ana','Lopez','ana.lopez@mail.com','0991111111','2000-01-12'),
+('0202020202','Luis','Martinez','luis.m@mail.com','0992222222','1999-03-22'),
+('0303030303','Pedro','Ramirez','pedro.r@mail.com','0993333333','2001-07-18'),
+('0404040404','Sofia','Torres','sofia.t@mail.com','0994444444','2000-11-05'),
+('0505050505','Carlos','Vera','carlos.v@mail.com','0995555555','1998-06-30'),
+('0606060606','Maria','Castro','maria.c@mail.com','0996666666','1999-02-14'),
+('0707070707','Jorge','Molina','jorge.m@mail.com','0997777777','2002-09-09'),
+('0808080808','Paula','Reyes','paula.r@mail.com','0998888888','2001-12-21'),
+('0909090909','Diego','Salazar','diego.s@mail.com','0999999999','1998-04-10'),
+('1010101010','Lucia','Ortega','lucia.o@mail.com','0981111111','2000-08-03'),
+('1111111112','Fernando','Cruz','fernando.c@mail.com','0982222222','1997-01-25'),
+('1212121212','Valeria','Ponce','valeria.p@mail.com','0983333333','2001-05-19'),
+('1313131313','Andres','Rojas','andres.r@mail.com','0984444444','1999-10-02'),
+('1414141414','Camila','Mendez','camila.m@mail.com','0985555555','2002-03-11'),
+('1515151515','Ricardo','Guerrero','ricardo.g@mail.com','0986666666','1998-07-27'),
+('1616161616','Daniela','Navarro','daniela.n@mail.com','0987777777','2000-09-14'),
+('1717171717','Hector','Flores','hector.f@mail.com','0988888888','1997-12-06'),
+('1818181818','Monica','Espinoza','monica.e@mail.com','0989999999','1999-06-01'),
+('1919191919','Ivan','Suarez','ivan.s@mail.com','0971111111','2001-04-20'),
+('2020202020','Karen','Morales','karen.m@mail.com','0972222222','2002-11-28');
+
+
+-- ============================================
+-- FIN
+-- ============================================ 
+SELECT * FROM alumnos;
